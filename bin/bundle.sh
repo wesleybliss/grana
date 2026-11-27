@@ -37,7 +37,11 @@ fi
 echo "Building Android App Bundle for flavor: $FLAVOR"
 
 # Run the build
-$FLUTTER_BIN build appbundle --flavor "$FLAVOR"
+EXTRA_ARGS=()
+if [ "$FLAVOR" = "foss" ]; then
+  EXTRA_ARGS+=(--dart-define=FOSS_BUILD=true)
+fi
+$FLUTTER_BIN build appbundle --flavor "$FLAVOR" "${EXTRA_ARGS[@]}"
 
 # Expected output per flavor
 EXPECTED_AAB="build/app/outputs/bundle/${FLAVOR}Release/app-${FLAVOR}-release.aab"

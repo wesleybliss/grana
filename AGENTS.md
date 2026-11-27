@@ -41,8 +41,11 @@ The app provides a convenient tool for various common unit conversions:
 - `flutter analyze` - Run static analysis
 - `flutter test` - Run all tests
 - `flutter test test/widget_test.dart` - Run single test
-- `flutter build apk --release` - Build release APK
-- `./install-wireless.sh` - Build and install to wireless device
+- `flutter build apk --release --flavor standard` - Build standard release APK (or `--flavor foss --dart-define=FOSS_BUILD=true` for FOSS)
+- `./bin/release.sh` - Build debug-signed standard APK and upload to Firebase App Distribution (`alpha-testers`)
+- `./bin/publish.sh` - Build release-signed Google Play App Bundle (`.aab`) and print its path
+- `flutter build appbundle --flavor standard` (or `./bin/bundle.sh [standard|foss]`) - Build release AAB
+- `./bin/install-wireless.sh` - Build and install to wireless device
 - `adb reverse tcp:3001 tcp:3001` - Bridge ADB ports for API server
 
 ## Code Style Guidelines

@@ -10,11 +10,17 @@ plugins {
 }
 
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.projectDir.parentFile.resolve("key.properties") // key.properties lives in the project root
+val keystorePropertiesFile = listOf(
+    rootProject.file("key.properties"),
+    rootProject.projectDir.parentFile.resolve("key.properties"),
+).firstOrNull { it.exists() }
 
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+if (keystorePropertiesFile != null) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
 }
+
+val useDebugSigning = (project.findProperty("useDebugSigning") as? String)?.toBoolean() == true
+val requireReleaseSigning = (project.findProperty("requireReleaseSigning") as? String)?.toBoolean() == true
 
 val localProperties = Properties()
 val localPropertiesFile = project.rootProject.file("local.properties")
@@ -53,11 +59,17 @@ android {
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (keystorePropertiesFile != null) {
             create("release") {
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = keystorePropertiesFile.parentFile.resolve(keystoreProperties["storeFile"] as String)
+                val storeFilePath = keystoreProperties["storeFile"] as String
+                val resolvedFromAppDir = file(storeFilePath)
+                storeFile = if (resolvedFromAppDir.exists()) {
+                    resolvedFromAppDir
+                } else {
+                    keystorePropertiesFile.parentFile.resolve(storeFilePath)
+                }
                 storePassword = keystoreProperties["storePassword"] as String
             }
         }
@@ -88,9 +100,12 @@ android {
             // resValue("string", "app_name", "Grana-D")
         }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = if (keystorePropertiesFile.exists()) {
+            if (requireReleaseSigning && (useDebugSigning || keystorePropertiesFile == null)) {
+                throw GradleException(
+                    "Release signing is required for publish builds, but key.properties was not found (checked android/key.properties and key.properties)."
+                )
+            }
+            signingConfig = if (!useDebugSigning && keystorePropertiesFile != null) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
