@@ -1,4 +1,5 @@
-import 'package:grana/domain/io/net/dio_client.dart';
+import 'package:grana/domain/constants/constants.dart';
+import 'package:grana/domain/io/net/i_dio_client.dart';
 import 'package:grana/domain/io/services/i_currencies_service.dart';
 import 'package:grana/domain/models/currency_response.dart';
 import 'package:grana/utils/crashlytics_utils.dart';
@@ -12,7 +13,7 @@ class CurrenciesService implements ICurrenciesService {
   final log = Logger('CurrenciesService');
 
   @override
-  final DioClient dio;
+  final IDioClient dio;
 
   /// Fetches currencies from API with automatic retry on connectivity errors.
   /// Retries up to 3 times with 1s, 2s, 3s delays for connectivity issues.
@@ -60,7 +61,7 @@ class CurrenciesService implements ICurrenciesService {
   Future<CurrencyResponse?> _fetchCurrenciesInternal() async {
     log.d('getCurrencies');
 
-    final res = await dio.get('/currencies');
+    final res = await dio.get(Constants.strings.currenciesPath);
     final data = res.data == null ? null : CurrencyResponse.fromJson(res.data);
 
     log.d(

@@ -18,7 +18,7 @@ void main() async {
   await Application.initialize();
 
   // Run the app
-  runApp(ProviderScope(child: SimpleCurrencyApp()));
+  runApp(ProviderScope(child: GranaApp()));
 
   // Remove the splash screen after initialization (e.g., after themeProvider is ready)
   // This can be moved to a later point in your app's lifecycle if needed
