@@ -33,7 +33,7 @@ We use the information we collect to:
 We use the following third-party services to operate the App:
 
 *   **Firebase Crashlytics (Google):** For crash reporting. You can review their privacy policy at: [https://firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
-*   **Vercel:** For hosting the currency exchange rate API. Your IP address is processed by Vercel when you fetch rates. You can review their privacy policy at: [https://vercel.com/legal/privacy-policy](https://vercel.com/legal/privacy-policy)
+*   **Cloudflare:** For hosting the currency exchange rate API. Your IP address is processed by Cloudflare when you fetch rates. You can review their privacy policy at: [https://www.cloudflare.com/privacypolicy/](https://www.cloudflare.com/privacypolicy/)
 *   **Multiavatar:** For generating user avatars from a hashed email. Your IP address and the hashed email are processed by Multiavatar.
 
 ## Data Security

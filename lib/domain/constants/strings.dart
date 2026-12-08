@@ -1,16 +1,26 @@
 class ConstantsStrings {
-  // final appName = 'Simple Currency';
   final appName = 'Grana';
-  final appSlug = 'simple-currency';
+  final appSlug = 'grana';
   final useLocalApiServer = false;
 
-  String get baseUrl {
+  bool get _useProductionApi {
     const bool isProduction = bool.fromEnvironment('dart.vm.product');
+    return isProduction || !useLocalApiServer;
+  }
 
-    if (isProduction || !useLocalApiServer) {
-      return 'https://simple-currency-cron.vercel.app/api';
+  String get baseUrl {
+    if (_useProductionApi) {
+      return 'https://grana.gammagamma.co/rates';
     } else {
       return 'http://localhost:3002/api';
+    }
+  }
+
+  String get currenciesPath {
+    if (_useProductionApi) {
+      return '/currencies.json';
+    } else {
+      return '/currencies';
     }
   }
 }

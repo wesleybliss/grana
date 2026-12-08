@@ -6,7 +6,7 @@ Fix the following bug when trying to swipe between screens.
 
 ```
 ===================================================================================
-I/flutter (26073): [debug] [simple-currency] [CrashlyticsUtils] Recording error to Crashlytics: Exception: 'package:flutter/src/rendering/sliver_multi_box_adaptor.dart': Failed assertion: line 277 pos 16: 'child == null || indexOf(child) > index': is not true.
+I/flutter (26073): [debug] [grana] [CrashlyticsUtils] Recording error to Crashlytics: Exception: 'package:flutter/src/rendering/sliver_multi_box_adaptor.dart': Failed assertion: line 277 pos 16: 'child == null || indexOf(child) > index': is not true.
 I/flutter (26073): ----------------FIREBASE CRASHLYTICS----------------
 I/flutter (26073): Exception: 'package:flutter/src/rendering/sliver_multi_box_adaptor.dart': Failed assertion: line 277 pos 16: 'child == null || indexOf(child) > index': is not true.
 I/flutter (26073): #0      _AssertionError._doThrowNew (dart:core-patch/errors_patch.dart:67:4)
@@ -21,7 +21,7 @@ I/flutter (26073): #8      Element.inflateWidget (package:flutter/src/widgets/fr
 I/flutter (26073): #9      Element.updateChild (package:flutter/src/widgets/framework.dart:4004:18)
 I/flutter (26073): #10     ComponentElement.performRebuild (package:flutter/src/widgets/fr
 I/flutter (26073): ----------------------------------------------------
-I/flutter (26073): [debug] [simple-currency] [utils/firebase] [Firebase] Flutter error caught: 'package:flutter/src/rendering/sliver_multi_box_adaptor.dart': Failed assertion: line 277 pos 16: 'child == null || indexOf(child) > index': is not true.
+I/flutter (26073): [debug] [grana] [utils/firebase] [Firebase] Flutter error caught: 'package:flutter/src/rendering/sliver_multi_box_adaptor.dart': Failed assertion: line 277 pos 16: 'child == null || indexOf(child) > index': is not true.
 
 ======== Exception caught by widgets library =======================================================
 The following assertion was thrown building ErrorScreen(dependencies: [_LocalizationsScope-[GlobalKey#472b4]], state: _ErrorScreenState#f325a):

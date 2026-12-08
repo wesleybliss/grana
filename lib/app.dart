@@ -12,10 +12,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 const overrideLocale = true;
 
-class SimpleCurrencyApp extends ConsumerWidget {
+class GranaApp extends ConsumerWidget {
   static bool _errorWidgetBuilderSet = false;
 
-  SimpleCurrencyApp({super.key}) {
+  GranaApp({super.key}) {
     if (Application.isInitialized) return;
 
     final router = FluroRouter();
